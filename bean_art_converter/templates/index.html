@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拼豆图片转换器 - 手工DIY神器</title>
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-puzzle-piece"></i>
+                <h1>拼豆图片转换器</h1>
+            </div>
+            <p class="slogan">把任意图片变成拼豆像素画，轻松DIY你的专属作品</p>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- 上传区域 -->
+            <section class="upload-card">
+                <div class="card-header">
+                    <i class="fas fa-upload"></i>
+                    <h2>上传图片</h2>
+                </div>
+                <div class="card-body">
+                    <div class="upload-area">
+                        <input type="file" id="imageInput" accept="image/*">
+                        <label for="imageInput" class="upload-btn">
+                            <i class="fas fa-image"></i>
+                            <span>点击选择图片</span>
+                            <p>支持JPG、PNG等格式，最大16MB</p>
+                        </label>
+                    </div>
+
+                    <!-- 参数设置 -->
+                    <div class="settings-panel">
+                        <h3><i class="fas fa-sliders-h"></i> 转换设置</h3>
+                        <div class="setting-group">
+                            <div class="setting-item">
+                                <label for="beanSize">拼豆颗粒大小</label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="beanSize" min="2" max="30" value="10">
+                                    <span id="beanSizeValue" class="slider-value">10</span>
+                                    <span class="unit">px</span>
+                                </div>
+                            </div>
+
+                            <div class="setting-item">
+                                <label for="colorCount">颜色数量</label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="colorCount" min="2" max="32" value="16">
+                                    <span id="colorCountValue" class="slider-value">16</span>
+                                    <span class="unit">色</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="convertBtn" class="convert-button">
+                        <i class="fas fa-magic"></i>
+                        <span>开始转换</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 预览区域 -->
+            <section class="preview-card">
+                <div class="card-header">
+                    <i class="fas fa-eye"></i>
+                    <h2>效果预览</h2>
+                </div>
+                <div class="card-body">
+                    <div class="preview-grid">
+                        <div class="preview-item">
+                            <div class="preview-title">
+                                <i class="fas fa-file-image"></i>
+                                <h3>原始图片</h3>
+                            </div>
+                            <div class="image-container">
+                                <img id="originalImage" alt="请上传图片预览" class="preview-image" />
+                                <p class="empty-tip" id="originalEmptyTip">暂无图片</p>
+                            </div>
+                        </div>
+
+                        <div class="preview-item">
+                            <div class="preview-title">
+                                <i class="fas fa-palette"></i>
+                                <h3>拼豆效果</h3>
+                            </div>
+                            <div class="image-container">
+                                <img id="resultImage" alt="转换后效果预览" class="preview-image" />
+                                <p class="empty-tip" id="resultEmptyTip">点击转换查看效果</p>
+                                <a id="downloadBtn" class="download-button" style="display: none;">
+                                    <i class="fas fa-download"></i>
+                                    <span>下载图片</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 拼豆图片转换器 - 轻松创作你的手工拼豆作品</p>
+        </div>
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
